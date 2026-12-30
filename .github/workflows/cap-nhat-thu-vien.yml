@@ -1,0 +1,57 @@
+# Tu dong cap nhat thu vien family tu Google Drive len web.
+# Chay luc 2h sang Chu nhat (gio Viet Nam) moi tuan, hoac bam "Run workflow" trong tab Actions.
+name: Cap nhat thu vien family
+
+on:
+  schedule:
+    - cron: "0 19 * * 6"   # 19:00 UTC thu Bay = 02:00 sang Chu nhat gio Viet Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cap-nhat-thu-vien
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cai thu vien Google API
+        run: pip install --quiet google-api-python-client==2.151.0 google-auth==2.36.0
+
+      - name: Dong bo tu Google Drive
+        env:
+          GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python tools/sync_drive.py
+
+      - name: Dang len web neu co thay doi
+        id: commit
+        run: |
+          git config user.name "thu-vien-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data.js links.js thumbs
+          if git diff --cached --quiet; then
+            echo "Khong co thay doi." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Tu dong cap nhat family $(TZ=Asia/Ho_Chi_Minh date +'%d/%m/%Y %H:%M')"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Yeu cau GitHub Pages dung lai trang
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages se tu dung lai."
