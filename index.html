@@ -55,26 +55,48 @@ aside{width:280px;flex:none;background:var(--surface);border-right:1px solid var
 .node .ct{color:var(--muted);font-size:12px;font-weight:400}
 .dot{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
 .kids{display:none}.kids.open{display:block}
-.side-foot{margin-top:auto;padding:18px 8px 0;font-size:12px;color:var(--muted)}
+.side-foot{margin-top:auto;padding:18px 8px 0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--text);align-self:flex-start}
+.theme-btn:hover{background:var(--hover)}
 
 /* ---------- vùng chính ---------- */
 main{flex:1;overflow:auto;position:relative;scroll-padding-top:150px}
 .mbar{display:none}
 
 /* hero */
-.hero{position:relative;overflow:hidden;margin:16px 20px 0;border-radius:26px;padding:34px 38px;color:var(--hero-ink);
-  background:radial-gradient(60% 90% at 0% 0%,#22d3ee 0%,transparent 60%),radial-gradient(55% 80% at 100% 10%,#8b5cf6 0%,transparent 60%),radial-gradient(70% 90% at 50% 120%,#1d4ed8 0%,transparent 60%),#1e3a8a;
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;isolation:isolate}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(80% 80% at 30% 40%,#000,transparent);mask-image:radial-gradient(80% 80% at 30% 40%,#000,transparent)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:12.5px;font-weight:600;letter-spacing:.02em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 0 4px rgba(103,232,249,.25)}
-.hero h1{margin:14px 0 10px;font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.035em}
-#quote{margin:0 0 22px;max-width:560px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.88)}
+.hero{position:relative;overflow:hidden;margin:16px 20px 0;border-radius:28px;min-height:380px;padding:44px 44px;color:#fff;background:#060a1a;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;isolation:isolate;box-shadow:0 30px 60px -30px rgba(30,58,138,.6)}
+.aurora{position:absolute;inset:-20%;z-index:-3;filter:blur(60px);opacity:.85}
+.aurora i{position:absolute;width:45%;height:60%;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#06b6d4;left:0;top:5%}
+.aurora i:nth-child(2){background:#7c3aed;right:0;top:0;animation-duration:22s;animation-delay:-6s}
+.aurora i:nth-child(3){background:#2563eb;left:30%;bottom:-10%;animation-duration:26s;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12%,8%) scale(1.15)}100%{transform:translate(-8%,-6%) scale(.95)}}
+.wall{position:absolute;inset:-30% -10% -30% 25%;z-index:-2;display:flex;flex-direction:column;gap:14px;transform:perspective(1100px) rotateX(22deg) rotateY(-16deg) rotateZ(-10deg);opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 80%,transparent 100%)}
+.wall-row{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.wall-row:nth-child(2){animation-direction:reverse;animation-duration:75s}
+.wall-row:nth-child(3){animation-duration:90s}
+.wall-row img{width:96px;height:96px;border-radius:16px;background:#fff;object-fit:contain;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,10,26,.92) 0%,rgba(6,10,26,.7) 45%,rgba(6,10,26,.15) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(70% 90% at 20% 50%,#000,transparent);mask-image:radial-gradient(70% 90% at 20% 50%,#000,transparent);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:600;letter-spacing:.04em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{margin:16px 0 12px;font-size:clamp(30px,3.7vw,54px);line-height:1.02;font-weight:700;letter-spacing:-.045em;
+  background:linear-gradient(100deg,#fff 0%,#e0f2fe 35%,#67e8f9 60%,#a78bfa 85%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+#quote{margin:0;max-width:560px;font-size:16px;line-height:1.6;color:rgba(226,232,240,.9)}
 #quote .qt{font-style:italic}
-#quote b{display:block;margin-top:4px;font-weight:600;font-size:13px;color:rgba(255,255,255,.7)}
-.hero-banner{justify-self:end;width:100%;max-width:460px;transform:rotate(1.5deg);transition:transform .4s ease}
-.hero-banner:hover{transform:rotate(0) scale(1.01)}
-#banner img{display:block;width:100%;border-radius:16px;border:4px solid rgba(255,255,255,.9);box-shadow:0 26px 50px -18px rgba(0,0,0,.55)}
+#quote b{display:block;margin-top:6px;font-weight:600;font-size:13px;color:#67e8f9;letter-spacing:.02em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-cta .btn{min-height:46px;border-radius:14px}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.hero-banner{justify-self:end;width:100%;max-width:440px;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-.6deg)}}
+#banner img{display:block;width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 30px 60px -20px rgba(0,0,0,.8),0 0 60px -10px rgba(103,232,249,.45)}
 
 /* thanh công cụ dính */
 .toolbar{position:sticky;top:0;z-index:8;margin:0;padding:14px 20px 10px;background:var(--bg);box-shadow:0 10px 12px -10px var(--bg)}
@@ -114,6 +136,9 @@ select{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12p
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -16px color-mix(in srgb,var(--c,var(--accent)) 55%,transparent);border-color:color-mix(in srgb,var(--c,var(--accent)) 50%,var(--line))}
 .card:focus-visible{outline-offset:3px;border-radius:var(--r)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c,var(--accent)) 22%,transparent),transparent 60%)}
+.card:hover::after{opacity:1}
 .thumb{position:relative;aspect-ratio:1/1;background:var(--thumb);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(13,20,36,.05)}
 .thumb img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
 .card:hover .thumb img{transform:scale(1.06)}
@@ -156,7 +181,7 @@ dd{margin:0;word-break:break-word;font-weight:500}
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 22px}
 #dNote{padding:0 22px 20px;margin-top:-8px}
 
-@media (max-width:980px){ .hero{grid-template-columns:1fr} .hero-banner{justify-self:start;max-width:420px;transform:none} }
+@media (max-width:980px){ .hero{grid-template-columns:1fr} .hero-banner{justify-self:start;max-width:420px} .wall{inset:-20% -40% -20% 0;opacity:.35} .hero::before{background:rgba(6,10,26,.72)} }
 @media (max-width:860px){
   .mbar{display:flex;position:sticky;top:0;z-index:9;align-items:center;gap:10px;padding:10px 14px;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
   .mbar b{font-size:16px;font-weight:700;letter-spacing:-.015em}
@@ -164,7 +189,8 @@ dd{margin:0;word-break:break-word;font-weight:500}
   aside.show{transform:none}
   #scrim{position:fixed;inset:0;z-index:25;background:rgba(5,10,25,.45);display:none}
   #scrim.show{display:block}
-  .hero{margin:12px 12px 0;padding:22px 18px;border-radius:22px;gap:16px}
+  .hero{margin:12px 12px 0;padding:26px 20px;border-radius:22px;gap:18px;min-height:0}
+  .hero-cta{margin-top:18px}
   .hero-banner{max-width:340px}
   .toolbar{padding:10px 12px 8px;top:64px}
   kbd{display:none}
@@ -176,7 +202,7 @@ dd{margin:0;word-break:break-word;font-weight:500}
   .db .thumb{max-width:260px;width:100%;margin:0 auto}
   .acts .btn{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1}.hero h1{background-position:0 0}}
 </style>
 </head>
 <body>
@@ -186,7 +212,7 @@ dd{margin:0;word-break:break-word;font-weight:500}
     <div id="sideBanner"></div>
     <div class="side-h">Danh mục</div>
     <nav id="tree"></nav>
-    <div class="side-foot" id="meta"></div>
+    <div class="side-foot"><button class="theme-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24" id="themeIc"></svg><span id="themeLb"></span></button><span id="meta"></span></div>
   </aside>
   <div id="scrim"></div>
   <main id="main">
@@ -196,10 +222,16 @@ dd{margin:0;word-break:break-word;font-weight:500}
       <span class="logo" aria-hidden="true" style="width:32px;height:32px;font-size:12px;border-radius:9px">TD</span><b id="mTitle">Family Revit Sharing</b>
     </div>
     <section class="hero">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wall" id="wall" aria-hidden="true"></div>
       <div>
         <span class="eyebrow"><i></i>Revit family library · BIM</span>
         <h1 id="heroTitle">Family Revit Sharing</h1>
         <p id="quote" hidden></p>
+        <div class="hero-cta">
+          <button class="btn primary" id="ctaSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm family</button>
+          <button class="btn ghost" id="ctaRandom"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Xem ngẫu nhiên</button>
+        </div>
       </div>
       <div class="hero-banner" id="banner"></div>
     </section>
@@ -464,6 +496,32 @@ $("main").addEventListener("scroll", () => {
 $("toTop").onclick = () => $("main").scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 
 $("meta").textContent = fams.length ? `Dữ liệu cập nhật ${DATA.generated || ""}` + (LINKS ? ` · Link Drive ${LINKS.generated}` : "") : "";
+// ---------- tường ảnh động trong hero ----------
+(function () {
+  const pool = fams.filter(f => f.thumb);
+  if (!pool.length) return;
+  const pick = n => Array.from({length: n}, () => pool[Math.floor(Math.random() * pool.length)]);
+  $("wall").innerHTML = [0, 1, 2].map(() => { const r = pick(14); return `<div class="wall-row">${[...r, ...r].map(f => `<img src="${esc(f.thumb)}" alt="" loading="lazy" decoding="async">`).join("")}</div>`; }).join("");
+})();
+$("ctaSearch").onclick = () => { $("main").scrollTo({top: $("toolbar").offsetTop, behavior: "smooth"}); setTimeout(() => $("q").focus(), 350); };
+$("ctaRandom").onclick = () => { const pool = list.length ? list : fams; if (pool.length) openFam(pool[Math.floor(Math.random() * pool.length)]); };
+
+// ---------- ánh sáng theo chuột trên thẻ ----------
+$("grid").addEventListener("pointermove", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+// ---------- sáng / tối ----------
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function paintTheme() { const d = isDark(); $("themeIc").innerHTML = d ? SUN : MOON; $("themeLb").textContent = d ? "Giao diện sáng" : "Giao diện tối"; }
+try { const t = localStorage.getItem("famlib-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$("themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("famlib-theme", t); } catch (e) {} paintTheme(); };
+paintTheme();
+
 applyConfig();
 buildTree();
 buildChips();
